@@ -8,8 +8,10 @@ on:
         - feature/*
 
 jobs:
-    runs-on: ubuntu-latest
+    
     unit testing:
+        name: Unit Testing
+        runs-on: ubuntu-latest
         steps:
           - name: Checkout Repository
             uses: actions/checkout@v7.0.1
