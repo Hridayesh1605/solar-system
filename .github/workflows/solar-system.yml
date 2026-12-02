@@ -9,7 +9,7 @@ on:
 
 jobs:
     
-    unit testing:
+    unit-testing:
         name: Unit Testing
         runs-on: ubuntu-latest
         steps:
