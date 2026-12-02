@@ -1,0 +1,27 @@
+name: Solar-system
+
+on:
+    worflow-dispatch:
+    push:
+      branches:
+        - main
+        - feature/*
+
+jobs:
+    unit testing:
+        steps:
+          - name: Checkout Repository
+            uses: actions/checkout@v7.0.1
+
+          - name: install node
+            uses: actions/setup-node@v7.2.0
+            with:
+              node-version: 18
+
+          - name: Install dependencies
+            run: npm install
+
+          - name: Unit Test
+            run: npm test
+
+
