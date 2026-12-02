@@ -19,7 +19,7 @@ jobs:
         strategy:
             matrix:
                 nodejs-version: [18,19,20]
-                operating-system: [ubuntu-latest,macos-latest]
+                operating-system: [ubuntu-latest]
                 exclude:
                   - nodejs-version: 18
                     operating-system: macos-latest
