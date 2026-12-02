@@ -32,4 +32,10 @@ jobs:
           - name: Unit Test
             run: npm test
 
+          - name: Uploade artifact
+            uses: actions/upload-artifact@v7
+            with:
+              name: Mocha-Test-File
+              path: test-result.xml
+
 
