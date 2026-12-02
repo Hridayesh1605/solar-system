@@ -8,6 +8,7 @@ on:
         - feature/*
 
 jobs:
+    runs-on: ubuntu-latest
     unit testing:
         steps:
           - name: Checkout Repository
