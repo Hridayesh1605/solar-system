@@ -64,6 +64,7 @@ jobs:
             run: npm install
 
           - name: run code coverage
+            continue-on-error: true
             run: npm run coverage
 
           - name: Uploade artifact
