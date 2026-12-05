@@ -37,9 +37,11 @@ jobs:
             run: npm install
 
           - name: Unit Test
+            id: nodejs-unitTesting
             run: npm test
 
           - name: Uploade artifact
+            if: steps.nodejs-unitTesting.outcome == "failure" || steps.nodejs-unitTesting.outcome == "success"
             uses: actions/upload-artifact@v7
             with:
               name: Mocha-Test-File
