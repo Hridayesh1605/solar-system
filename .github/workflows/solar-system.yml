@@ -74,7 +74,7 @@ jobs:
               path: node_modules
               key: ${{ runner.os}}-node_modules-${{ hashFiles('package-lock.json')}}
 
-              
+
 
           - name: Install dependencies
             run: npm install
@@ -91,3 +91,14 @@ jobs:
               retention-days: 5
 
 
+    Docker-deployement:
+        name: Docker
+        needs: [unit-testing, Code-Coverage ]
+        runs-on: ubuntu-latest
+
+        steps:
+          - name: Docker Login
+            uses: docker/login-action@v4.8.0
+            with:
+              username: ${{ vars.DOCKERHUB_USERNAME }}
+              password: ${{ secrets.DOCKERHUB_PASSWORD }}
